@@ -1,0 +1,16 @@
+<!-- Put this in the <head> of every page (use relative paths) -->
+<link rel="stylesheet" href="./assets/styles.css">
+
+<!-- at the end of <body> load app script with relative path -->
+<script src="./assets/app.js"></script>
+<script>
+  // avoid ReferenceError if app.js didn't load
+  if (typeof markActiveNav === 'function') {
+    markActiveNav();
+    if (typeof quiz_init === 'function') quiz_init();
+    if (typeof library_init === 'function') library_init();
+    if (typeof classroom_init === 'function') classroom_init();
+  } else {
+    console.error('assets/app.js failed to load (check ./assets/styles.css and ./assets/app.js path and case).');
+  }
+</script>
